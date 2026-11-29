@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
   <title id="title">freegpt.party — a minimal AI chat</title>
-  <desc id="desc">Choose a model and chat, or customize the URL: server connects your API, model selects a model, and api_key supplies an optional Bearer token. Defaults are https://api.llm7.io, nemotron-3-nano:30b when available, and no API key. All parameters are optional. Messages go directly to your API provider. Don't share links containing keys.</desc>
+  <desc id="desc">Choose a model and chat, or customize the URL: server connects your API, model selects a model, and api_key supplies an optional Bearer token. Defaults are https://llm.tinygrad.win, the first available model, and the built-in API key. All parameters are optional. Messages go directly to your API provider. Don't share links containing keys.</desc>
   <defs>
     <linearGradient id="bg" x2="1" y2="1">
       <stop stop-color="#191827"/>
@@ -51,9 +51,9 @@
       <text x="824" y="399">Your API access key.</text>
     </g>
     <g fill="#d1c7e0" font-size="20">
-      <text x="72" y="451">Default: api.llm7.io</text>
-      <text x="448" y="451">Default: nemotron-3-nano:30b</text>
-      <text x="824" y="451">Default: none</text>
+      <text x="72" y="451">Default: llm.tinygrad.win</text>
+      <text x="448" y="451">Default: first available</text>
+      <text x="824" y="451">Default: built-in</text>
     </g>
 
     <text x="48" y="559" fill="#d1c7e0" font-size="20">OpenAI-compatible API with CORS required. Reload after changing settings.</text>

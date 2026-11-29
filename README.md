@@ -13,7 +13,7 @@ A minimal browser-based AI chat, based on [tinygrad's chat interface](https://gi
 
 Refresh the page to start a new conversation. Chat history lives only in the page's memory and is lost on refresh.
 
-With no fragment, the app adds `#server=https://api.llm7.io&model=nemotron-3-nano:30b&api_key=` to the URL. Existing fragments are left untouched: omitting `server` uses the page's own origin, and omitting `model` selects the first available model. Available models, rate limits, and service availability depend on the API provider.
+With no fragment, the app adds `#server=https://llm.tinygrad.win&model=&api_key=tr-freegpt-party-ccaf3cf3c9b5593eb47b99111c9e995340e26acebe4b64476fc6728bc2487f34` to the URL. Existing fragments are left untouched: omitting `server` uses the page's own origin, and omitting `model` selects the first available model. Available models, rate limits, and service availability depend on the API provider.
 
 ## Use another model or API server
 
