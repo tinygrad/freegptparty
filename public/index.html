@@ -62,7 +62,7 @@
     const user = document.createElement('div'); user.className = 'msg user';
     user.textContent = input.value.trim(); chat.appendChild(user);
     input.value = '';
-    const d = document.createElement('div'); d.className = 'msg'; chat.appendChild(d);
+    const d = document.createElement('div'); d.className = 'msg'; chat.appendChild(d); chat.scrollTop = chat.scrollHeight;
     d.innerHTML = '<span style="color:#888"></span><div class="answer"></div>'; const [thinking, answer] = d.children;
     const r = await request('/v1/chat/completions', {method: 'POST',
       body: JSON.stringify({model: model.value, messages: msgs, stream: true, temperature: 0.7})});
@@ -70,6 +70,7 @@
     for (const rd = r.body.getReader(), dec = new TextDecoder();;) {
       const {done, value} = await rd.read();
       if (done) break;
+      const follow = chat.scrollHeight - chat.scrollTop - chat.clientHeight < 30;
       buf += dec.decode(value, {stream: true});
       const lines = buf.split('\n');
       buf = lines.pop();
@@ -81,7 +82,7 @@
           if (dl?.reasoning_content) { rsn += dl.reasoning_content; thinking.textContent = rsn }
           if (dl?.content) { txt += dl.content; answer.innerHTML = md.render(txt) }
         }
-      chat.scrollTop = chat.scrollHeight;
+      if (follow) chat.scrollTop = chat.scrollHeight;
     }
     const m = {role:'assistant', content:txt}; if (rsn) m.reasoning_content = rsn; msgs.push(m);
   }
